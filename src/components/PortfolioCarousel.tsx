@@ -33,8 +33,8 @@ const cases = [
   {
     id: 4,
     title: "철도차량 정밀장비 운송",
-    description: "전국 주요 공공기관의 노후 서버 및 신규 서버센터 통합 이전 프로젝트. 보안 1등급 기술 인력 및 특수 에어 서스펜션 차량 대거 투입.",
-    category: "Data Center",
+    description: "철도차량용 정밀장비를 이동 대차에 올린 채 적재함에 실어 운송. 벽면 레일에 벨트로 결박해 이동 중 밀림과 흔들림을 방지.",
+    category: "Railway",
     image: "/images/20260316_095955.jpg",
     specs: ["Multiple Trucks", "Safety Check"],
   },
@@ -49,8 +49,8 @@ const cases = [
   {
     id: 6,
     title: "전시회 기업 전시물품 운송 및 철수",
-    description: "연구 시설 내 다수의 분석 장비를 한 번에 안전하게 이동. 이중 밴드 결박 시스템과 전용 스펀지 완충제로 미세 흠집까지 방지.",
-    category: "Bulk Transport",
+    description: "기업 전시 물품을 윙바디 차량으로 전시장까지 운송하고, 행사가 끝나면 철수까지 진행. 반입·반출 일정에 맞춘 왕복 운송.",
+    category: "Exhibition",
     image: "/images/KakaoTalk_20241118_172833856_07.jpg",
     specs: ["Double Strapping", "Shock Absorption"],
   },
@@ -65,8 +65,8 @@ const cases = [
   {
     id: 8,
     title: "원자력발전소내 실험장비 이전",
-    description: "운송 중 적재함 내부의 실시간 상태 확인. 항온항습 모니터링 및 CCTV를 통해 도착지까지 화물의 안전 상태를 실시간으로 모니터링.",
-    category: "Monitoring",
+    description: "발전소 내 실험장비를 항온항습 적재함으로 이전. 적재함에 완충재를 준비해 장비가 바닥과 벽면에 직접 닿지 않도록 보호.",
+    category: "Energy",
     image: "/images/원자력발전소내실험장비.jpg",
     specs: ["Real-time CCTV", "Climate Log"],
   },
@@ -172,7 +172,7 @@ export default function PortfolioCarousel() {
                   aria-haspopup="dialog"
                   className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-orange"
                 />
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
+                <div className="relative aspect-[4/5] md:aspect-square overflow-hidden rounded-2xl">
                   <Image
                     src={item.image}
                     alt={item.title}
@@ -180,18 +180,12 @@ export default function PortfolioCarousel() {
                     sizes="(min-width: 768px) 420px, 50vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                  <div className="absolute inset-0 p-3 md:p-6 flex flex-col justify-end text-white">
-                    <span className="text-[10px] md:text-sm font-bold tracking-[0.12em] md:tracking-[0.15em] uppercase text-white/60 mb-1 md:mb-2 block">
-                      {item.category}
-                    </span>
-                    <h3 className="text-[14px] md:text-2xl leading-snug font-black tracking-tight break-keep">
-                      {item.title}
-                    </h3>
-                  </div>
                 </div>
-                <div className="pt-3 md:pt-4">
-                  <p className="text-[14px] md:text-lg text-gray-500 leading-relaxed break-keep line-clamp-3 md:line-clamp-none">
+                <div className="pt-3 md:pt-5">
+                  <h3 className="mb-1.5 md:mb-2 text-[15px] md:text-[22px] leading-snug font-black tracking-tight text-primary-navy break-keep">
+                    {item.title}
+                  </h3>
+                  <p className="text-[14px] md:text-base text-slate-600 leading-relaxed break-keep line-clamp-3 md:line-clamp-none">
                     {item.description}
                   </p>
                 </div>

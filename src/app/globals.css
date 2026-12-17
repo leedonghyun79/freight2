@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --primary-navy: #1F2328;   /* charcoal (구 navy) */
+  --primary-navy: #0B2559;   /* 로고 네이비 */
   --primary-orange: #F25800; /* 로고 오렌지 */
   --accent-orange: #D94E00;  /* orange hover */
-  --surface: #F5F5F4;
+  --surface: #EFF6FD;        /* 연한 하늘색 섹션 배경 */
+  --sky: #DCEBFA;            /* 한 단계 진한 하늘색 */
   --glass: rgba(255, 255, 255, 0.7);
-  --dark-surface: #111316;
+  --dark-surface: #071A40;
 
   --background: #ffffff;
-  --foreground: #18181B;
-  --bg-gray: #f5f5f4;
+  --foreground: #14213D;
+  --bg-gray: #eff6fd;
 }
 
 @theme {
@@ -18,6 +19,7 @@
   --color-primary-orange: var(--primary-orange);
   --color-accent-orange: var(--accent-orange);
   --color-surface: var(--surface);
+  --color-sky-soft: var(--sky);
   --color-glass: var(--glass);
   --color-dark-surface: var(--dark-surface);
   

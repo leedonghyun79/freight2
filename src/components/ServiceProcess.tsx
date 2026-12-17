@@ -57,7 +57,7 @@ export default function ServiceProcess() {
             </p>
             <a
               href="#contact"
-              className="mt-8 inline-flex items-center gap-6 rounded-full bg-primary-navy px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-primary-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-orange"
+              className="mt-8 inline-flex items-center gap-6 rounded-lg bg-primary-orange px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-accent-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-orange"
             >
               내 화물 운송 상담하기
               <ArrowUpRight size={18} aria-hidden="true" />
@@ -66,7 +66,7 @@ export default function ServiceProcess() {
         </div>
 
         <ol
-          className="relative isolate before:absolute before:bottom-10 before:left-[23px] before:top-8 before:-z-10 before:w-px before:bg-gray-300 sm:before:left-[27px]"
+          className="relative isolate before:absolute before:bottom-10 before:left-[23px] before:top-8 before:-z-10 before:w-px before:bg-primary-orange/30 sm:before:left-[27px]"
           aria-label="운송 서비스 5단계"
         >
           {steps.map((step, index) => (
@@ -74,11 +74,11 @@ export default function ServiceProcess() {
               key={step.title}
               className="relative flex gap-5 pb-8 last:pb-0 sm:gap-7 sm:pb-10"
             >
-              <span className="mt-5 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-surface font-outfit text-lg font-bold tabular-nums text-primary-orange sm:h-14 sm:w-14">
+              <span className="mt-5 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-primary-orange/30 bg-white font-outfit text-lg font-bold tabular-nums text-primary-orange sm:h-14 sm:w-14">
                 <span className="sr-only">단계 </span>
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <div className="min-w-0 flex-1 border-b border-gray-200 pb-8 pt-5 sm:pb-10">
+              <div className="min-w-0 flex-1 border-b border-primary-navy/10 pb-8 pt-5 sm:pb-10">
                 <h3 className="mb-2 break-keep text-[16px] font-bold tracking-tight text-primary-navy sm:text-xl">
                   {step.title}
                 </h3>

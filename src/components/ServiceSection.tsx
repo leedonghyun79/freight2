@@ -33,7 +33,7 @@ const services = [
     title: "문화예술품 및 전시",
     description: "박물관 유물, 미술관 회화 등 온습도 관리가 필수적인 자산 전문 이동",
     longDesc: "국가의 보물과 세계적인 미술품을 위해 박물관급 항온항습 무진동 차량을 투입합니다. 전문 아트 핸들러가 포장부터 전시 배치까지 전 과정을 책임집니다.",
-    image: "/images/특수화물사진/스펀지안전포장및결박.jpg",
+    image: "/images/1톤무진동_그림_미술품.png",
   },
   {
     title: "연구소 및 실험 장비",
@@ -50,7 +50,7 @@ export default function ServiceSection() {
   return (
     <section
       id="services"
-      className="py-20 md:py-28 bg-white overflow-hidden scroll-mt-24"
+      className="py-20 md:py-28 bg-surface overflow-hidden scroll-mt-24"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Header */}
@@ -92,14 +92,14 @@ export default function ServiceSection() {
                   fill
                   sizes="(max-width: 1024px) 55vw, 760px"
                   className={`object-cover transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    active ? "scale-105 opacity-100" : "scale-100 opacity-60"
+                    active ? "scale-105" : "scale-100"
                   }`}
                 />
                 <div
                   className={`absolute inset-0 transition-opacity duration-500 bg-gradient-to-t ${
                     active
-                      ? "from-black/85 via-black/10 to-transparent"
-                      : "from-black/85 via-black/40 to-black/60"
+                      ? "from-primary-navy/90 via-primary-navy/10 to-transparent"
+                      : "from-primary-navy/90 via-primary-navy/45 to-primary-navy/10"
                   }`}
                 />
 
@@ -124,7 +124,7 @@ export default function ServiceSection() {
                   <h3 className="font-black tracking-tight break-keep text-[28px] lg:text-4xl mb-4">
                     {service.title}
                   </h3>
-                  <p className="text-gray-200 text-[16px] leading-relaxed break-keep max-w-[460px]">
+                  <p className="text-white/90 text-[16px] leading-relaxed break-keep max-w-[460px]">
                     {service.description}
                   </p>
                 </div>
@@ -150,14 +150,14 @@ export default function ServiceSection() {
                   alt={service.title}
                   fill
                   sizes="100vw"
-                  className="object-cover opacity-80"
+                  className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary-navy/90 via-primary-navy/25 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-5 text-left text-white">
                   <h3 className="mb-2 text-lg font-black tracking-tight break-keep">
                     {service.title}
                   </h3>
-                  <p className="text-[15px] leading-relaxed text-gray-200 break-keep">
+                  <p className="text-[15px] leading-relaxed text-white/90 break-keep">
                     {service.description}
                   </p>
                 </div>

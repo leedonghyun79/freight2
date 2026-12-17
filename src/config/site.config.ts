@@ -32,6 +32,14 @@ export interface SiteConfig {
     }[];
     images: string[];
   };
+  /** 차량 안내. 실제 제원이 확정되면 specs에 채우면 카드에 표시된다 */
+  fleet: {
+    name: string;
+    summary: string;
+    cargo: string[];
+    size: "small" | "medium" | "large";
+    specs?: { label: string; value: string }[]; // 예: { label: "적재함 길이", value: "0.0m" }
+  }[];
   nav: { name: string; href: string }[];
   analytics: {
     gaMeasurementId?: string;
@@ -75,9 +83,9 @@ export const siteConfig: SiteConfig = {
   hero: {
     eyebrow: "SPECIAL CARGO TRANSPORT",
     titleLines: ["단 1mm의 흔들림 없이,"],
-    highlight: "가치를 그대로 옮깁니다",
+    highlight: "정밀장비를 옮깁니다",
     description: [
-      "반도체·의료기기·항공우주 정밀장비를 무진동 항온항습 전용 차량으로 운송합니다.",
+      "반도체·의료기기·항공우주 장비를 무진동 항온항습 전용 차량으로 운송합니다.",
       "전담 엔지니어와 실시간 관제로 상차부터 도착지 설치까지 책임집니다.",
     ],
     stats: [
@@ -85,11 +93,35 @@ export const siteConfig: SiteConfig = {
       { icon: "truck", label: "무진동 배차", value: "1분 내" },
       { icon: "thermometer", label: "항온항습", value: "24/7" },
     ],
-    images: ["/images/hero_truck_v4.jpg", "/images/hero_truck_night.jpg"],
+    images: ["/images/hero_truck_v4.jpg"],
   },
+  fleet: [
+    {
+      name: "1톤",
+      summary: "단일 장비와 소량 화물을 옮길 때",
+      cargo: ["의료·분석 장비", "미술품·전시품", "소형 정밀기기"],
+      size: "small",
+      specs: [],
+    },
+    {
+      name: "5톤",
+      summary: "여러 대의 장비를 한 번에 옮길 때",
+      cargo: ["서버랙·네트워크 장비", "연구소 장비 이전", "반도체 부대 설비"],
+      size: "medium",
+      specs: [],
+    },
+    {
+      name: "10톤 이상",
+      summary: "대형 설비와 라인 단위로 옮길 때",
+      cargo: ["반도체·디스플레이 설비", "항공우주·방산 장비", "대형 산업 설비"],
+      size: "large",
+      specs: [],
+    },
+  ],
   nav: [
     { name: "회사 소개", href: "#about" },
     { name: "운송 분야", href: "#services" },
+    { name: "차량 안내", href: "#fleet" },
     { name: "이용 절차", href: "#process" },
     { name: "운송 사례", href: "#portfolio" },
   ],

@@ -7,19 +7,24 @@ import { siteConfig } from "@/config/site.config";
 import { trackConversion } from "@/lib/track";
 import { PRIVACY_TEXT } from "@/lib/privacy";
 
-const { company } = siteConfig;
+const { company, fleet } = siteConfig;
+
+const EMPTY_FORM = {
+  name: "",
+  phone: "",
+  startLoc: "",
+  endLoc: "",
+  item: "",
+  quantity: "",
+  sizeWeight: "",
+  vehicle: "",
+  date: "",
+  message: "",
+};
 
 export default function ContactSection() {
   const [showPrivacy, setShowPrivacy] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    startLoc: "",
-    endLoc: "",
-    item: "",
-    quantity: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState(EMPTY_FORM);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -55,7 +60,7 @@ export default function ContactSection() {
 
       if (response.ok && result.success) {
         trackConversion();
-        setFormData({ name: '', phone: '', startLoc: '', endLoc: '', item: '', quantity: '', message: '' });
+        setFormData(EMPTY_FORM);
         setIsSubmitted(true);
 
       } else {
@@ -70,24 +75,15 @@ export default function ContactSection() {
   };
 
   const inputClass =
-    "w-full bg-gray-50 border-b-2 border-gray-100 h-14 px-2 focus:outline-none focus:border-primary-orange transition-all text-primary-navy font-bold placeholder:text-gray-300 placeholder:font-normal text-base";
+    "w-full bg-surface border border-primary-navy/10 rounded-lg h-14 px-4 focus:outline-none focus:border-primary-orange focus:bg-white transition-colors text-primary-navy font-bold placeholder:text-slate-500 placeholder:font-normal text-base";
 
   return (
-    <section id="contact" className="relative bg-primary-navy py-20 md:py-32 scroll-mt-24 overflow-hidden">
-      {/* 은은한 앰비언트 라이트 배경 */}
-      <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden">
-        {/* 좌측 상단 앰비언트 오렌지 글로우 */}
-        <div className="absolute -top-24 -left-24 w-[550px] h-[550px] bg-primary-orange/[0.12] rounded-full blur-[140px]" />
-
-        {/* 우측 중앙 앰비언트 글로우 */}
-        <div className="absolute top-1/2 -right-24 -translate-y-1/2 w-[650px] h-[650px] bg-sky-500/[0.06] rounded-full blur-[160px]" />
-      </div>
-
+    <section id="contact" className="relative bg-sky-soft py-20 md:py-28 scroll-mt-24 overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
         {/* Header: Left Title + Right Description */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 md:gap-6 mb-10 md:mb-12">
           {/* Left Title */}
-          <div className="text-white text-left max-w-xl">
+          <div className="text-primary-navy text-left max-w-xl">
             <h2 className="text-[26px] md:text-4xl lg:text-[52px] font-outfit font-black leading-[1.2] tracking-tight break-keep">
               고객 맞춤 <br />
               <span className="text-primary-orange">운송 솔루션</span>
@@ -96,9 +92,9 @@ export default function ContactSection() {
 
           {/* Description */}
           <div className="text-left max-w-md pb-1">
-            <p className="text-gray-300 text-[15px] md:text-[18px] leading-relaxed font-medium break-keep">
+            <p className="text-primary-navy text-[15px] md:text-[18px] leading-relaxed font-medium break-keep">
               {company.supportNote} <br />
-              <span className="text-gray-400">지금 바로 전문가와 상담하세요.</span>
+              <span className="text-slate-600">지금 바로 전문가와 상담하세요.</span>
             </p>
           </div>
         </div>
@@ -106,7 +102,7 @@ export default function ContactSection() {
         {/* Form panel */}
         <div
           id="contact-form"
-          className="bg-white rounded-2xl p-6 md:p-10 lg:p-14 shadow-2xl shadow-black/30"
+          className="scroll-mt-24 bg-white rounded-2xl p-6 md:p-10 lg:p-14 shadow-xl shadow-primary-navy/10"
         >
           <AnimatePresence mode="wait">
             {!isSubmitted ? (
@@ -118,7 +114,7 @@ export default function ContactSection() {
               >
                 <div className="mb-10">
                   <h3 className="text-xl md:text-2xl font-black text-primary-navy mb-3">온라인 견적 문의</h3>
-                  <p className="text-gray-400 text-[13px] font-medium">견적을 요청하시면 30분 이내에 답변드립니다.</p>
+                  <p className="text-slate-600 text-[14px] font-medium">견적을 요청하시면 30분 이내에 답변드립니다.</p>
                 </div>
 
                   <form onSubmit={handleSubmit} className="space-y-8">
@@ -155,7 +151,7 @@ export default function ContactSection() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       <div className="space-y-2">
-                        <label className="text-[15px] font-bold text-primary-navy">상차지 (출발지)</label>
+                        <label className="block text-[15px] font-bold text-primary-navy">상차지 (출발지)</label>
                         <input
                           type="text"
                           placeholder="지역명 또는 상세주소"
@@ -165,7 +161,7 @@ export default function ContactSection() {
                         />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-[15px] font-bold text-primary-navy">하차지 (도착지)</label>
+                        <label className="block text-[15px] font-bold text-primary-navy">하차지 (도착지)</label>
                         <input
                           type="text"
                           placeholder="지역명 또는 상세주소"
@@ -178,7 +174,7 @@ export default function ContactSection() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       <div className="space-y-2">
-                        <label className="text-[15px] font-bold text-primary-navy">운송 품목</label>
+                        <label className="block text-[15px] font-bold text-primary-navy">운송 품목</label>
                         <input
                           type="text"
                           placeholder="운송 품목 입력"
@@ -188,7 +184,7 @@ export default function ContactSection() {
                         />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-[15px] font-bold text-primary-navy">수량</label>
+                        <label className="block text-[15px] font-bold text-primary-navy">수량</label>
                         <input
                           type="text"
                           placeholder="수량 입력"
@@ -199,12 +195,50 @@ export default function ContactSection() {
                       </div>
                     </div>
 
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                      <div className="space-y-2">
+                        <label htmlFor="contact-size" className="block text-[15px] font-bold text-primary-navy">크기 / 중량</label>
+                        <input
+                          id="contact-size"
+                          type="text"
+                          placeholder="예: 1.2×0.8×1.8m, 300kg"
+                          className={inputClass}
+                          value={formData.sizeWeight}
+                          onChange={(e) => setFormData({ ...formData, sizeWeight: e.target.value })}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <label htmlFor="contact-vehicle" className="block text-[15px] font-bold text-primary-navy">희망 차량</label>
+                        <select
+                          id="contact-vehicle"
+                          className={inputClass}
+                          value={formData.vehicle}
+                          onChange={(e) => setFormData({ ...formData, vehicle: e.target.value })}
+                        >
+                          <option value="">상담 후 결정</option>
+                          {fleet.map((truck) => (
+                            <option key={truck.name} value={truck.name}>{truck.name}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="space-y-2">
+                        <label htmlFor="contact-date" className="block text-[15px] font-bold text-primary-navy">운송 희망일</label>
+                        <input
+                          id="contact-date"
+                          type="date"
+                          className={inputClass}
+                          value={formData.date}
+                          onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                        />
+                      </div>
+                    </div>
+
                     <div className="space-y-2">
-                      <label className="text-[15px] font-bold text-primary-navy">상세 문의 내용</label>
+                      <label className="block text-[15px] font-bold text-primary-navy">상세 문의 내용</label>
                       <textarea
                         rows={3}
                         placeholder="기타요청 및 특이사항 작성"
-                        className="w-full bg-gray-50 border-b-2 border-gray-100 py-4 px-2 focus:outline-none focus:border-primary-orange transition-all text-primary-navy font-bold resize-none placeholder:text-gray-300 placeholder:font-normal text-sm md:text-base"
+                        className="w-full bg-surface border border-primary-navy/10 rounded-lg py-4 px-4 focus:outline-none focus:border-primary-orange focus:bg-white transition-colors text-primary-navy font-bold resize-none placeholder:text-slate-500 placeholder:font-normal text-base"
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       />
@@ -214,15 +248,15 @@ export default function ContactSection() {
                       <label className="flex items-center space-x-3 cursor-pointer group">
                         <div className="relative">
                           <input type="checkbox" required className="peer sr-only" />
-                          <div className="w-5 h-5 border-2 border-gray-200 rounded-md bg-white peer-checked:bg-primary-orange peer-checked:border-primary-orange transition-all flex items-center justify-center">
+                          <div className="w-5 h-5 border-2 border-slate-400 rounded-md bg-white peer-checked:bg-primary-orange peer-checked:border-primary-orange transition-all flex items-center justify-center">
                             <CheckCheck size={14} className="text-white scale-0 peer-checked:scale-100 transition-transform" />
                           </div>
                         </div>
-                        <span className="text-[13px] font-bold text-gray-500 group-hover:text-primary-navy transition-colors tracking-tight leading-none">개인정보 수집 및 이용 동의</span>
+                        <span className="text-[13px] font-bold text-slate-600 group-hover:text-primary-navy transition-colors tracking-tight leading-none">개인정보 수집 및 이용 동의</span>
                         <button
                           type="button"
                           onClick={() => setShowPrivacy(true)}
-                          className="text-[11px] font-bold text-gray-400 border-b border-gray-200 hover:text-primary-orange hover:border-primary-orange transition-all ml-2 h-4 leading-none"
+                          className="text-[12px] font-bold text-slate-500 border-b border-slate-300 hover:text-primary-orange hover:border-primary-orange transition-all ml-2 h-4 leading-none"
                         >
                           전문보기
                         </button>
@@ -231,7 +265,7 @@ export default function ContactSection() {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className={`w-full sm:w-auto px-6 md:px-10 py-3.5 md:py-5 text-[15px] md:text-base ${isSubmitting ? 'bg-gray-400 cursor-not-allowed' : 'bg-primary-navy hover:bg-black'} text-white rounded-xl md:rounded-2xl font-black flex items-center justify-center group transition-all shadow-xl shadow-primary-navy/20`}
+                        className={`w-full sm:w-auto px-6 md:px-10 py-3.5 md:py-5 text-[15px] md:text-base ${isSubmitting ? 'bg-gray-400 cursor-not-allowed' : 'bg-primary-orange hover:bg-accent-orange'} text-white rounded-lg font-black flex items-center justify-center group transition-colors`}
                       >
                         {isSubmitting ? '전송 중...' : '신청하기'}
                         <ChevronRight size={20} className={`ml-2 ${!isSubmitting && 'group-hover:translate-x-1'} transition-transform`} />

@@ -55,7 +55,7 @@ export default function Footer() {
   const [modalType, setModalType] = useState<"privacy" | "terms" | null>(null);
 
   return (
-    <footer className="bg-[#111316] text-white pt-16 pb-64 sm:pb-60 lg:pb-28">
+    <footer className="bg-dark-surface text-white pt-16 pb-28 lg:pb-36">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Logo */}
         <button
@@ -90,14 +90,14 @@ export default function Footer() {
               <span>
                 <span className="text-gray-300 font-bold">E-MAIL.</span> {contact.email}
               </span>
-              <span className="flex items-center gap-3 text-gray-500">
+              <span className="flex items-center gap-3 text-gray-300">
                 <button
                   onClick={() => setModalType("privacy")}
                   className="hover:text-primary-orange transition-colors"
                 >
                   개인정보처리방침
                 </button>
-                <span className="text-gray-700">|</span>
+                <span className="text-gray-500">|</span>
                 <button
                   onClick={() => setModalType("terms")}
                   className="hover:text-primary-orange transition-colors"
@@ -106,7 +106,7 @@ export default function Footer() {
                 </button>
               </span>
             </div>
-            <span className="text-[11px] text-gray-600 tracking-[0.15em] uppercase">
+            <span className="text-[11px] text-gray-400 tracking-[0.15em] uppercase">
               Copyright {brand.nameKo}. All Rights Reserved.
             </span>
           </div>

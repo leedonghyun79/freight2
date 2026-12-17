@@ -42,7 +42,7 @@ export default function Navbar() {
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
         isScrolled
           ? "bg-white border-gray-100 shadow-sm py-4"
-          : "bg-transparent border-white/10 py-6"
+          : "bg-white/70 border-white/40 py-4 lg:py-5"
       )}
     >
       <div className="max-w-[1600px] mx-auto px-6 lg:px-12 flex justify-between items-center">
@@ -51,7 +51,7 @@ export default function Navbar() {
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="flex items-center cursor-pointer"
         >
-          <BrandLogo variant={isScrolled ? "light" : "dark"} />
+          <BrandLogo variant="light" />
         </button>
 
         {/* Desktop Nav */}
@@ -67,9 +67,7 @@ export default function Navbar() {
                   "text-[17px] font-bold transition-colors hover:text-primary-orange uppercase tracking-wider cursor-pointer",
                   isContact
                     ? "text-primary-orange"
-                    : isScrolled
-                    ? "text-primary-navy"
-                    : "text-white/90"
+                    : "text-primary-navy"
                 )}
               >
                 {link.name}
@@ -80,13 +78,14 @@ export default function Navbar() {
 
         {/* Mobile Toggle */}
         <button
+          aria-label={isMobileMenuOpen ? "메뉴 닫기" : "메뉴 열기"}
           className="lg:hidden p-2"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? (
-            <X className={isScrolled ? "text-primary-navy" : "text-white"} />
+            <X className="text-primary-navy" />
           ) : (
-            <Menu className={isScrolled ? "text-primary-navy" : "text-white"} />
+            <Menu className="text-primary-navy" />
           )}
         </button>
       </div>

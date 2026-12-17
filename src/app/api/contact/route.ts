@@ -21,6 +21,9 @@ interface ContactFormData {
   endLoc?: string;
   item?: string;
   quantity?: string;
+  sizeWeight?: string;
+  vehicle?: string;
+  date?: string;
   message?: string;
 }
 
@@ -36,7 +39,7 @@ export async function POST(request: Request) {
     }
 
     const data: ContactFormData = await request.json();
-    const { name, phone, startLoc, endLoc, item, quantity, message } = data;
+    const { name, phone, startLoc, endLoc, item, quantity, sizeWeight, vehicle, date, message } = data;
 
     // 메시지 서비스 초기화 (POST 핸들러 내부에서 호출 시 매번 초기화되지만 보통 큰 무리는 없습니다)
     const messageService = new SolapiMessageService(API_KEY, API_SECRET);
@@ -49,6 +52,8 @@ export async function POST(request: Request) {
       `📞 연락처: ${phone}`,
       `📍 출발 → 도착: ${startLoc || '미입력'} → ${endLoc || '미입력'}`,
       `📦 품목: ${item || '미입력'} / 수량: ${quantity || '미입력'}`,
+      `📐 크기/중량: ${sizeWeight || '미입력'}`,
+      `🚚 희망 차량: ${vehicle || '미정'} / 희망일: ${date || '미정'}`,
       `💬 내용: ${message || '내용 없음'}`,
       '',
       '* 빠른 답변 부탁드립니다.',

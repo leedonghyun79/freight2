@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, Phone, ArrowUp } from "lucide-react";
+import { MessageCircle, ArrowUp } from "lucide-react";
 import { useState, useEffect } from "react";
 import { siteConfig } from "@/config/site.config";
 import { trackConversion } from "@/lib/track";
@@ -24,7 +24,7 @@ export default function FloatingAction() {
   };
 
   return (
-    <div className="fixed right-[20px] z-[100] flex flex-col items-end space-y-4 bottom-[264px] lg:bottom-[104px] transition-all duration-300">
+    <div className="fixed right-[20px] z-[100] flex flex-col items-end space-y-4 bottom-[88px] lg:bottom-[120px] transition-all duration-300">
       <AnimatePresence>
         {isVisible && (
           <motion.div
@@ -36,10 +36,12 @@ export default function FloatingAction() {
             <motion.a
               href={contact.kakaoUrl}
               target="_blank"
+              rel="noopener noreferrer"
+              aria-label="카카오톡 1:1 상담"
               onClick={() => trackConversion()}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
-              className="w-14 h-14 bg-[#FEE500] rounded-full shadow-2xl flex items-center justify-center text-[#3c1e1e] group relative"
+              className="w-14 h-14 bg-[#FEE500] rounded-full shadow-lg hidden lg:flex items-center justify-center text-[#3c1e1e] group relative"
             >
               <MessageCircle size={24} fill="currentColor" />
               <span className="absolute right-16 top-1/2 -translate-y-1/2 bg-white px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none text-primary-navy">
@@ -47,26 +49,13 @@ export default function FloatingAction() {
               </span>
             </motion.a>
 
-            {/* Direct Call Button (Mobile Only) */}
-            <motion.a
-              href={`tel:${contact.phoneTel}`}
-              onClick={() => trackConversion()}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              className="w-14 h-14 bg-primary-navy rounded-full shadow-2xl flex items-center justify-center text-white group relative border border-white/10 md:hidden"
-            >
-              <Phone size={24} />
-              <span className="absolute right-16 top-1/2 -translate-y-1/2 bg-white px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none text-primary-navy">
-                전화 즉시 연결
-              </span>
-            </motion.a>
-
             {/* Scroll to Top */}
             <motion.button
               onClick={scrollToTop}
+              aria-label="맨 위로"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
-              className="w-14 h-14 bg-white rounded-full shadow-2xl flex items-center justify-center text-gray-400 border border-gray-100"
+              className="w-12 h-12 lg:w-14 lg:h-14 bg-white rounded-full shadow-lg flex items-center justify-center text-primary-navy border border-primary-navy/10"
             >
               <ArrowUp size={24} />
             </motion.button>

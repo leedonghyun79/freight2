@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import MiddleSection from "@/components/MiddleSection";
 import ServiceSection from "@/components/ServiceSection";
+import FleetSection from "@/components/FleetSection";
 import ServiceProcess from "@/components/ServiceProcess";
 import PortfolioCarousel from "@/components/PortfolioCarousel";
 import ContactSection from "@/components/ContactSection";
@@ -15,10 +16,10 @@ export default function Home() {
       <Navbar />
       <Hero />
       
-      {/* Scroll Overlay Container: Subsequent sections scroll OVER the Hero */}
-      <div className="relative z-10 bg-primary-navy">
+      <div className="relative z-10 bg-white">
         <MiddleSection />
         <ServiceSection />
+        <FleetSection />
         <ServiceProcess />
         <PortfolioCarousel />
         <ContactSection />
