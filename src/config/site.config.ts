@@ -36,7 +36,7 @@ export interface SiteConfig {
   fleet: {
     name: string;
     summary: string;
-    cargo: string[];
+    description: string;
     size: "small" | "medium" | "large";
     specs?: { label: string; value: string }[]; // 예: { label: "적재함 길이", value: "0.0m" }
   }[];
@@ -99,21 +99,24 @@ export const siteConfig: SiteConfig = {
     {
       name: "1톤",
       summary: "단일 장비와 소량 화물을 옮길 때",
-      cargo: ["의료·분석 장비", "미술품·전시품", "소형 정밀기기"],
+      description:
+        "의료·분석 장비, 미술품·전시품, 소형 정밀기기처럼 부피는 작지만 충격에 민감한 화물을 빠르고 안전하게 운송합니다.",
       size: "small",
       specs: [],
     },
     {
       name: "5톤",
       summary: "여러 대의 장비를 한 번에 옮길 때",
-      cargo: ["서버랙·네트워크 장비", "연구소 장비 이전", "반도체 부대 설비"],
+      description:
+        "서버랙·네트워크 장비, 연구소 장비 이전, 반도체 부대 설비 등 여러 대의 장비를 한 번에 묶어 옮기기에 적합합니다.",
       size: "medium",
       specs: [],
     },
     {
       name: "10톤 이상",
       summary: "대형 설비와 라인 단위로 옮길 때",
-      cargo: ["반도체·디스플레이 설비", "항공우주·방산 장비", "대형 산업 설비"],
+      description:
+        "반도체·디스플레이 설비, 항공우주·방산 장비, 대형 산업 설비처럼 크고 무거운 장비를 라인 단위로 안정적으로 운송합니다.",
       size: "large",
       specs: [],
     },
@@ -121,7 +124,6 @@ export const siteConfig: SiteConfig = {
   nav: [
     { name: "회사 소개", href: "#about" },
     { name: "운송 분야", href: "#services" },
-    { name: "차량 안내", href: "#fleet" },
     { name: "이용 절차", href: "#process" },
     { name: "운송 사례", href: "#portfolio" },
   ],

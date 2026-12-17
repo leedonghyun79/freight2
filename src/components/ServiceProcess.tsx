@@ -1,4 +1,7 @@
+"use client";
+
 import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 const steps = [
   {
@@ -29,11 +32,40 @@ const steps = [
 ];
 
 export default function ServiceProcess() {
+  // 화면 세로 중앙을 지나는 단계를 활성화 → 스크롤하면서 하나씩 포인트
+  const [activeIdx, setActiveIdx] = useState(0);
+  const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      // 화면 55% 지점을 넘어선 마지막 단계를 활성화
+      const line = window.innerHeight * 0.55;
+      let next = 0;
+      itemRefs.current.forEach((el, i) => {
+        if (el && el.getBoundingClientRect().top <= line) next = i;
+      });
+      setActiveIdx((prev) => (prev === next ? prev : next));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="scroll-mt-28 bg-surface py-20 md:py-28"
+      className="scroll-mt-28 bg-white py-20 md:py-28"
     >
       <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[0.85fr_1.35fr] lg:gap-20 lg:px-12">
         <div>
@@ -69,14 +101,45 @@ export default function ServiceProcess() {
           className="relative isolate before:absolute before:bottom-10 before:left-[23px] before:top-8 before:-z-10 before:w-px before:bg-primary-orange/30 sm:before:left-[27px]"
           aria-label="운송 서비스 5단계"
         >
-          {steps.map((step, index) => (
+          {steps.map((step, index) => {
+            const active = index === activeIdx;
+            return (
             <li
               key={step.title}
+              ref={(el) => {
+                itemRefs.current[index] = el;
+              }}
+              data-index={index}
+              aria-current={active ? "step" : undefined}
               className="relative flex gap-5 pb-8 last:pb-0 sm:gap-7 sm:pb-10"
             >
-              <span className="mt-5 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-primary-orange/30 bg-white font-outfit text-lg font-bold tabular-nums text-primary-orange sm:h-14 sm:w-14">
-                <span className="sr-only">단계 </span>
-                {String(index + 1).padStart(2, "0")}
+              <span className="relative mt-5 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-primary-orange/30 bg-white font-outfit text-lg font-bold tabular-nums sm:h-14 sm:w-14">
+                {/* 활성 배경: 주황 원을 겹쳐 opacity/scale로만 전환 */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute -inset-[2px] rounded-full bg-primary-orange shadow-[0_8px_20px_-6px_rgba(242,88,0,0.55)] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    active ? "opacity-100 scale-100" : "opacity-0 scale-75"
+                  }`}
+                />
+                {/* 숫자: 주황/흰색 두 겹을 크로스페이드 */}
+                <span className="relative grid place-items-center">
+                  <span
+                    className={`col-start-1 row-start-1 text-primary-orange transition-opacity duration-300 ${
+                      active ? "opacity-0" : "opacity-100"
+                    }`}
+                  >
+                    <span className="sr-only">단계 </span>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`col-start-1 row-start-1 text-white transition-opacity duration-300 ${
+                      active ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </span>
               </span>
               <div className="min-w-0 flex-1 border-b border-primary-navy/10 pb-8 pt-5 sm:pb-10">
                 <h3 className="mb-2 break-keep text-[16px] font-bold tracking-tight text-primary-navy sm:text-xl">
@@ -87,7 +150,8 @@ export default function ServiceProcess() {
                 </p>
               </div>
             </li>
-          ))}
+            );
+          })}
         </ol>
       </div>
     </section>

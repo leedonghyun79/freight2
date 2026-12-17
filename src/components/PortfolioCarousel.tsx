@@ -115,7 +115,7 @@ export default function PortfolioCarousel() {
   }, [isOpen]);
 
   return (
-    <section id="portfolio" className="py-20 md:py-28 bg-white overflow-x-hidden scroll-mt-24">
+    <section id="portfolio" className="py-20 md:py-28 bg-surface overflow-x-hidden scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Header */}
         <div className="flex flex-col gap-6 sm:flex-row sm:justify-between sm:items-end mb-10 md:mb-14">

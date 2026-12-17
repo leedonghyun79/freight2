@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const services = [
   {
@@ -46,6 +46,19 @@ const services = [
 export default function ServiceSection() {
   // 첫 번째 분야를 기본으로 펼쳐 둔다
   const [activeIdx, setActiveIdx] = useState<number>(0);
+  // 마우스로 빠르게 훑고 지나갈 때 카드가 연달아 펼쳐지지 않도록 짧은 호버 지연
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const schedule = (idx: number, delay: number) => {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => setActiveIdx(idx), delay);
+  };
+  const handleEnter = (idx: number) => schedule(idx, 90);
+  const handleLeave = () => schedule(0, 250);
+
+  useEffect(() => () => {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+  }, []);
 
   return (
     <section
@@ -71,14 +84,14 @@ export default function ServiceSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="hidden md:flex gap-3 h-[520px]"
-          onMouseLeave={() => setActiveIdx(0)}
+          onMouseLeave={handleLeave}
         >
           {services.map((service, idx) => {
             const active = activeIdx === idx;
             return (
               <article
                 key={service.title}
-                onMouseEnter={() => setActiveIdx(idx)}
+                onMouseEnter={() => handleEnter(idx)}
                 style={{
                   flexGrow: active ? 6 : 1,
                   flexBasis: 0,
@@ -86,39 +99,49 @@ export default function ServiceSection() {
                 }}
                 className="relative min-w-0 rounded-2xl overflow-hidden bg-primary-navy ring-1 ring-black/5 cursor-pointer transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
               >
-                <Image
-                  src={service.image}
-                  alt={service.title}
-                  fill
-                  sizes="(max-width: 1024px) 55vw, 760px"
-                  className={`object-cover transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    active ? "scale-105" : "scale-100"
+                {/* 이미지는 고정 폭으로 가운데 두고 카드가 마스크 역할 → 폭 변화 중 재크롭 흔들림 없음 */}
+                <div className="absolute inset-y-0 left-1/2 w-[760px] -translate-x-1/2">
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    fill
+                    sizes="760px"
+                    className={`object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      active ? "scale-105" : "scale-100"
+                    }`}
+                  />
+                </div>
+
+                {/* 그라데이션 2장을 겹쳐 opacity로 크로스페이드 */}
+                <div className="absolute inset-0 bg-gradient-to-t from-primary-navy/90 via-primary-navy/10 to-transparent" />
+                <div
+                  className={`absolute inset-0 bg-gradient-to-t from-primary-navy/40 via-primary-navy/40 to-primary-navy/10 transition-opacity duration-700 ease-out ${
+                    active ? "opacity-0" : "opacity-100"
                   }`}
                 />
+
+                {/* 접힌 상태: 세로 타이틀 — 항상 마운트, 빠르게 페이드아웃 / 늦게 페이드인 */}
                 <div
-                  className={`absolute inset-0 transition-opacity duration-500 bg-gradient-to-t ${
+                  aria-hidden={active}
+                  className={`absolute inset-0 flex items-end justify-center pb-10 pointer-events-none transition-opacity ease-out ${
+                    active ? "opacity-0 duration-200" : "opacity-100 duration-500 delay-300"
+                  }`}
+                >
+                  {/* 글자를 눕혀서 아래→위로 읽히게 */}
+                  <span
+                    style={{ writingMode: "vertical-rl", textOrientation: "sideways", transform: "rotate(180deg)" }}
+                    className="text-white font-bold text-[20px] lg:text-[22px] tracking-tight whitespace-nowrap"
+                  >
+                    {service.title}
+                  </span>
+                </div>
+
+                {/* 펼친 상태: 고정 폭이라 카드가 커지는 동안 줄바꿈이 안 바뀜. 펼침이 어느 정도 진행된 뒤 등장 */}
+                <div
+                  className={`absolute bottom-0 left-0 w-[360px] lg:w-[470px] xl:w-[560px] max-w-none p-8 lg:p-10 text-white pointer-events-none transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     active
-                      ? "from-primary-navy/90 via-primary-navy/10 to-transparent"
-                      : "from-primary-navy/90 via-primary-navy/45 to-primary-navy/10"
-                  }`}
-                />
-
-                {/* 접힌 상태: 세로쓰기 타이틀 — 펼쳐지면 즉시 제거 */}
-                {!active && (
-                  <div className="absolute inset-0 flex items-end justify-center pb-12 pointer-events-none">
-                    <span
-                      style={{ writingMode: "vertical-rl", wordSpacing: "0.6em" }}
-                      className="text-white font-black text-[22px] lg:text-[26px] tracking-[0.15em] whitespace-nowrap"
-                    >
-                      {service.title}
-                    </span>
-                  </div>
-                )}
-
-                {/* 펼친 상태: 제목 → 설명 — 항상 마운트, opacity/transform만 애니메이션 */}
-                <div
-                  className={`absolute inset-x-0 bottom-0 p-8 lg:p-10 text-white pointer-events-none transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    active ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
+                      ? "opacity-100 translate-y-0 duration-600 delay-250"
+                      : "opacity-0 translate-y-3 duration-200"
                   }`}
                 >
                   <h3 className="font-black tracking-tight break-keep text-[28px] lg:text-4xl mb-4">

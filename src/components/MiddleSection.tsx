@@ -15,9 +15,7 @@ const items = [
     icon: Droplets,
     title: "완벽한 항습(제습) 시스템",
     description:
-      "실시간 습도계와 제습 전용장비로 운행 중은 물론 시동을 끈 정차 중에도 제습하고, 운송이 끝나면 데이터 로그를 드립니다.",
-    note: "*실제 제주우주센터 장비납품시 적용중",
-  },
+      "실시간 습도계와 제습 전용장비로 운행 중은 물론 시동을 끈 정차 중에도 제습하고, 운송이 끝나면 데이터 로그를 드립니다.",  },
   {
     icon: Truck,
     title: "무진동화물차주 네트워크",
@@ -70,20 +68,34 @@ export default function MiddleSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.08 }}
-                className="rounded-2xl bg-surface p-6 md:p-8"
+                className="h-full"
               >
-                <span className="mb-5 md:mb-7 flex h-14 w-14 items-center justify-center rounded-xl bg-primary-orange text-white">
-                  <item.icon size={28} aria-hidden="true" />
-                </span>
-                <h3 className="text-primary-navy text-[17px] md:text-xl font-bold mb-2 md:mb-3 break-keep">
-                  {item.title}
-                </h3>
-                <p className="text-slate-600 text-[15px] leading-relaxed break-keep">
-                  {item.description}
-                </p>
-                {item.note && (
-                  <p className="mt-2 text-[13px] text-slate-500 break-keep">{item.note}</p>
-                )}
+                <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-primary-navy/[0.06] bg-surface p-6 md:p-8 transition-transform duration-300 ease-out hover:-translate-y-1">
+                  {/* 호버 시 은은한 그림자 (opacity만 전환) */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 shadow-[0_18px_40px_-18px_rgba(7,26,64,0.25)] transition-opacity duration-300 group-hover:opacity-100"
+                  />
+
+                  <item.icon
+                    aria-hidden="true"
+                    strokeWidth={1.75}
+                    className="relative mb-5 md:mb-6 h-11 w-11 md:h-12 md:w-12 text-primary-orange"
+                  />
+
+                  <h3 className="relative text-primary-navy text-[17px] md:text-[19px] font-bold leading-snug tracking-tight mb-3 break-keep">
+                    {item.title}
+                  </h3>
+                  <p className="relative text-slate-600 text-[15px] leading-[1.7] break-keep">
+                    {item.description}
+                  </p>
+
+                  {/* 하단 오렌지 라인 (transform만 전환) */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-primary-orange transition-transform duration-500 ease-out group-hover:scale-x-100"
+                  />
+                </div>
               </motion.div>
             ))}
           </div>

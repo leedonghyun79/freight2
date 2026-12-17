@@ -23,8 +23,10 @@
   --color-glass: var(--glass);
   --color-dark-surface: var(--dark-surface);
   
-  --font-outfit: var(--font-outfit);
-  --font-inter: var(--font-inter);
+  /* 사이트 전체 Pretendard 통일 (기존 font-outfit / font-inter 클래스도 Pretendard로 매핑) */
+  --font-pretendard: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-outfit: var(--font-pretendard);
+  --font-inter: var(--font-pretendard);
 
   --animate-fade-in-up: fade-in-up 0.8s ease-out forwards;
 }
@@ -47,7 +49,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter);
+  font-family: var(--font-pretendard);
 }
 
 .glass {
