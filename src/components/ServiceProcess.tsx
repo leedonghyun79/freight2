@@ -114,11 +114,11 @@ export default function ServiceProcess() {
               className="relative flex gap-5 pb-8 last:pb-0 sm:gap-7 sm:pb-10"
             >
               <span className="relative mt-5 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-primary-orange/30 bg-white font-outfit text-lg font-bold tabular-nums sm:h-14 sm:w-14">
-                {/* 활성 배경: 주황 원을 겹쳐 opacity/scale로만 전환 */}
+                {/* 활성 배경: 테두리 안쪽에 여백을 둔 주황 원 — opacity만 전환해 잔상 없음 */}
                 <span
                   aria-hidden="true"
-                  className={`absolute -inset-[2px] rounded-full bg-primary-orange shadow-[0_8px_20px_-6px_rgba(242,88,0,0.55)] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    active ? "opacity-100 scale-100" : "opacity-0 scale-75"
+                  className={`absolute inset-[3px] rounded-full bg-primary-orange transition-opacity duration-300 ease-out ${
+                    active ? "opacity-100" : "opacity-0"
                   }`}
                 />
                 {/* 숫자: 주황/흰색 두 겹을 크로스페이드 */}
